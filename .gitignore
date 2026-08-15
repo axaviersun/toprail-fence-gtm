@@ -5,10 +5,8 @@ __pycache__/
 venv/
 .env
 
-# SQLite
-data/*.sqlite
-data/*.sqlite-wal
-data/*.sqlite-shm
+# Data & DB (ignore all local database files)
+data/
 
 # macOS
 .DS_Store
