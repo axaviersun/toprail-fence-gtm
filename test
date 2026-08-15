@@ -1,0 +1,38 @@
+MadeThis Bounty: Build a Self-Improving GTM Agent
+AI Builder Day · Challenge Brief
+Problem
+Most AI GTM tools stop at generating a lead list or copy. Real growth is a closed loop: find an opportunity, earn permission, execute, measure, and improve. Small teams need an agent they can trust to act—not another dashboard.
+The Challenge
+Build a MadeThis-inspired agent that owns one end-to-end GTM loop: sales, lifecycle or campaign marketing, organic social, warm sharing, introductions, referrals, partnerships, or a thoughtful combination. It should identify the next best action, create and route or execute it, observe the result, and improve.
+Take inspiration from MadeThis: Propose and Autopilot modes, approvals, an activity trail, proactive work, persistent memory, and feedback-driven learning. Using MadeThis is not required.
+Required Capabilities
+1. Own a real GTM loop
+Show a complete path from signal to opportunity to action to outcome. A usable vertical slice beats a broad dashboard.
+Example: qualify a lead, draft personalized outreach, request approval, simulate sending, then record a reply, meeting, conversion, or rejection.
+2. Permission and autonomy
+Propose mode: show the action, target, reasoning, channel, and expected effect; let the user approve, reject, or edit it; capture why.
+Autopilot mode: act within user-defined scope, budgets, frequency limits, and guardrails. Sensitive, irreversible, or high-cost actions still require approval.
+Keep a clear activity log with status, outcome, and a way to pause or stop the agent.
+3. A self-improving loop
+Feed approvals, rejections, edits, rationale, and observed outcomes—replies, meetings, conversions, engagement, referrals, unsubscribes—back into memory or strategy.
+Show a before-and-after cycle where feedback changes targeting, message, channel, timing, or next action. “Self-improving” must change behavior, not just store a note.
+4. Trust and explainability
+Explain why the agent chose an action, what evidence it used, what it may do, what it learned, and what happens next.
+Suggested Demo Path
+Opportunity found → action proposed → user edits or rejects with a reason → agent updates memory or playbook → next attempt changes → outcome informs the following action.
+Deliverables
+A working prototype or convincing functional demo.
+A 3–5 minute demo showing one realistic GTM loop, one human decision, and one observable learning cycle.
+Short README: architecture, models, data or integrations, permissions, guardrails, and how feedback changes future actions.
+Judging
+End-to-end GTM impact and execution — 30%
+Quality of the learning loop — 25%
+Trust, permissions, and guardrails — 20%
+User experience and explainability — 15%
+Technical execution and originality — 10%
+Bonus
+Proactive heartbeat or scheduling; cross-channel orchestration; a warm-relationship graph; experiment selection; editable memory or playbooks; rollback; budget or rate caps.
+Data & Safety
+Public or synthetic data is welcome; external sends or publishing may be simulated. Do not contact real people, publish, or spend without authorization. Prompt wrappers, copy-only tools, lead lists with no action loop, and “learning” with no behavior change are insufficient.
+Organizer details: event date, submission deadline, award, and team rules to be confirmed.
+

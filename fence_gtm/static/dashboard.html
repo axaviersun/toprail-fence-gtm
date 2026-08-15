@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>TopRail FenceGTM</title>
+<style>
+  :root{
+    --bg:#0b0e14; --card:#131722; --card2:#0f1320; --line:#212a3d;
+    --text:#e7eaf2; --muted:#8b93a7; --dim:#5b6478;
+    --green:#34d399; --red:#f87171; --blue:#60a5fa; --amber:#fbbf24;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 20% -10%, #14203a 0%, var(--bg) 55%);
+    color:var(--text);
+    font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 14px}
+  .brand{display:flex;flex-direction:column;gap:2px}
+  .brand b{font-size:18px;letter-spacing:.2px}
+  .brand span{color:var(--muted);font-size:12.5px}
+  .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;
+    font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--card)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+  .mode-PROPOSE .dot{background:var(--red)} .mode-PROPOSE{color:#ffd7d7}
+  .mode-AUTOPILOT .dot{background:var(--green)} .mode-AUTOPILOT{color:#d1ffe f}
+  .mode-AUTOPILOT{color:#c9ffe9}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);
+    padding:9px 13px;border-radius:10px;font-size:13.5px;font-weight:600;transition:.15s}
+  .btn:hover{border-color:#33405e;background:#161c2b}
+  .btn.green{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.4);color:var(--green)}
+  .btn.red{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.35);color:var(--red)}
+  .btn.ghost{background:transparent}
+  .btn.sm{padding:7px 10px;font-size:12.5px}
+  section{margin-top:22px}
+  h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+     margin:0 0 10px;font-weight:700}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;margin-bottom:12px}
+  .card .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .tag{font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:7px;
+    background:#1a2233;color:var(--blue);border:1px solid #24304a}
+  .tag.ok{color:var(--green);background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.3)}
+  .tag.warn{color:var(--red);background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.3)}
+  .lead-name{font-weight:700;font-size:15px}
+  .meta{color:var(--muted);font-size:13px;margin-top:2px}
+  .msg{background:var(--card2);border:1px solid var(--line);border-radius:10px;
+    padding:11px 12px;color:#d5dae6;font-size:14px;margin:10px 0;white-space:pre-wrap}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #1c2436}
+  .kv:last-child{border-bottom:0}
+  .kv b{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+  .kv span{font-size:13.5px;text-align:right}
+  .why{font-size:12.5px;color:var(--dim);margin-top:6px}
+  .why b{color:var(--muted)}
+  .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .actions .btn{flex:1;min-width:120px;text-align:center}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+  .stat .n{font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .stat .l{color:var(--muted);font-size:12px;margin-top:2px}
+  .bar{height:8px;border-radius:6px;background:#1a2233;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green))}
+  .list{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .row .t{font-size:13.5px} .row .s{font-size:12px;color:var(--muted)}
+  .stage{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:#1a2233;color:var(--muted)}
+  .stage.closed_won{color:var(--green);background:rgba(52,211,153,.1)}
+  .stage.closed_lost{color:var(--red);background:rgba(248,113,113,.1)}
+  .trail{max-height:280px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+  .trail .ev{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;padding:7px 9px;
+    background:var(--card2);border:1px solid #1a2233;border-radius:9px}
+  .ev .m{font-weight:800;width:16px;height:16px;border-radius:5px;display:flex;align-items:center;
+    justify-content:center;font-size:10px;flex:0 0 auto;background:#1a2233;color:var(--muted)}
+  .ev.human .m{background:rgba(96,165,250,.2);color:var(--blue)}
+  .ev .d{color:#cfd5e3} .ev .ts{color:var(--dim);margin-left:auto;font-size:11px;flex:0 0 auto}
+  .dir{font-size:12.5px;padding:6px 9px;border-left:3px solid var(--amber);
+    background:var(--card2);border-radius:0 8px 8px 0;margin-bottom:6px;color:#d9c9a3}
+  .empty{color:var(--dim);font-size:13px;padding:8px 2px}
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:560px){.form{grid-template-columns:1fr}}
+  label{font-size:11.5px;color:var(--muted);display:block;margin-bottom:4px;font-weight:600}
+  input,select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--text);
+    padding:9px 11px;border-radius:9px;font-size:14px}
+  input:focus,select:focus{outline:none;border-color:#33405e}
+  .foot{color:var(--dim);font-size:11.5px;text-align:center;margin-top:26px}
+  .flash{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+    background:#101827;border:1px solid var(--line);padding:11px 16px;border-radius:11px;
+    font-size:13.5px;opacity:0;transition:.2s;pointer-events:none;max-width:90vw}
+  .flash.show{opacity:1}
+  .flash.ok{border-color:rgba(52,211,153,.4);color:var(--green)}
+  .flash.err{border-color:rgba(248,113,113,.4);color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <b>TopRail FenceGTM</b>
+      <span>self-improving &middot; permissioned &middot; simulated outbound</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+      <span class="pill" id="modePill"><span class="dot"></span><span id="modeText">…</span></span>
+      <div class="toolbar">
+        <button class="btn ghost sm" id="pauseBtn">Pause</button>
+        <button class="btn ghost sm" id="resetBtn">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid" style="margin-bottom:4px">
+    <div class="stat"><div class="n" id="stRate">–</div><div class="l">success rate</div>
+      <div class="bar"><i id="stBar" style="width:0%"></i></div></div>
+    <div class="stat"><div class="n" id="stOut">–</div><div class="l">recorded outcomes</div>
+      <div class="l" style="margin-top:8px" id="stGate"></div></div>
+  </div>
+
+  <section id="decideSec">
+    <h2>Needs your decision</h2>
+    <div id="decide"></div>
+  </section>
+
+  <section>
+    <h2>New opportunity</h2>
+    <div class="card">
+      <div class="form">
+        <div><label>Customer</label><input id="fName" placeholder="e.g. Maria (Ridgeline)" value="Maria (Ridgeline)"></div>
+        <div><label>Material</label><select id="fMat">
+          <option value="vinyl">Vinyl / PVC</option><option value="wood">Wood</option>
+          <option value="chain_link">Chain link</option><option value="ornamental">Ornamental</option>
+          <option value="custom">Custom</option></select></div>
+        <div><label>Terrain</label><select id="fTer">
+          <option value="flat">Flat</option><option value="slope">Slope</option>
+          <option value="hilly">Hilly</option><option value="rocky">Rocky</option></select></div>
+        <div><label>Budget band</label><select id="fBud">
+          <option value="low">Low</option><option value="mid" selected>Mid</option>
+          <option value="high">High</option></select></div>
+        <div><label>Linear feet</label><input id="fFt" type="number" value="150" min="30"></div>
+        <div style="display:flex;align-items:flex-end;gap:14px">
+          <label style="display:flex;align-items:center;gap:7px;margin:0">
+            <input id="fGate" type="checkbox" style="width:auto" checked> Gate</label>
+          <label style="display:flex;align-items:center;gap:7px;margin:0">
+            <input id="fPhoto" type="checkbox" style="width:auto"> Site photos</label>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn green" id="proposeBtn">Ingest &amp; propose next action</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Leads</h2>
+    <div class="list" id="leads"></div>
+  </section>
+
+  <section>
+    <h2>Playbook <span style="color:var(--dim);text-transform:none;font-weight:500">(memory that changes behavior)</span></h2>
+    <div class="card" id="playbook"></div>
+  </section>
+
+  <section>
+    <h2>Activity trail</h2>
+    <div class="card" style="padding:10px"><div class="trail" id="trail"></div></div>
+  </section>
+
+  <div class="foot">Outbound is simulated &middot; no real people contacted &middot; no real spend &middot; local stack</div>
+</div>
+<div class="flash" id="flash"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const api=async(path,method="GET",body)=>{
+  const opt={method,headers:{}};
+  if(body!==undefined){opt.headers["Content-Type"]="application/json";opt.body=JSON.stringify(body);}
+  const r=await fetch(path,opt);
+  if(!r.ok){let msg=r.status;try{const j=await r.json();msg=j.detail||msg;}catch(e){}throw new Error(msg);}
+  return r.json();
+};
+let flashT;
+function flash(msg,ok){const f=$("#flash");f.textContent=msg;f.className="flash show "+(ok?"ok":"err");
+  clearTimeout(flashT);flashT=setTimeout(()=>f.className="flash",2600);}
+const esc=s=>(s==null?"":String(s)).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ago=ts=>{const s=Math.max(0,(Date.now()/1000-ts)|0);return s<60?s+"s":s<3600?((s/60)|0)+"m":((s/3600)|0)+"h";};
+const MARK={signal:"S",decide:"D",propose:"P",approve:"A",reject:"R",edit:"E",execute:"X",outcome:"O",learn:"L",autonomy:"Z"};
+
+async function refresh(){
+  const st=await api("/api/status");
+  const pill=$("#modePill");pill.className="pill mode-"+st.mode;
+  $("#modeText").textContent=st.mode+(st.paused?" (paused)":"");
+  $("#stRate").textContent=(st.success_rate*100).toFixed(0)+"%";
+  $("#stBar").style.width=(st.success_rate*100)+"%";
+  $("#stOut").textContent=st.total_outcomes;
+  $("#stGate").textContent="bar "+Math.round(st.threshold*100)+"% / "+st.min_samples+" samples";
+  // decide
+  const box=$("#decide");box.innerHTML="";
+  if(!st.proposed.length){box.innerHTML='<div class="empty">Nothing awaiting approval. Ingest a lead to see the agent propose an action.</div>';}
+  st.proposed.forEach(a=>box.appendChild(decideCard(a)));
+  // leads
+  const leads=await api("/api/leads");
+  const lb=$("#leads");lb.innerHTML="";
+  if(!leads.length)lb.innerHTML='<div class="empty">No leads yet.</div>';
+  leads.slice().reverse().forEach(l=>{
+    const d=document.createElement("div");d.className="row";
+    d.innerHTML='<div><div class="t">'+esc(l.name)+'</div><div class="s">'+
+      esc(l.segment)+' &middot; '+Math.round(l.linear_feet)+'ft '+esc(l.material)+'</div></div>'+
+      '<span class="stage '+esc(l.stage)+'">'+esc(l.stage)+'</span>';
+    lb.appendChild(d);
+  });
+  // playbook
+  const pb=await api("/api/playbook");
+  renderPlaybook(pb);
+  // trail
+  const evs=await api("/api/activity?limit=30");
+  const tr=$("#trail");tr.innerHTML="";
+  if(!evs.length)tr.innerHTML='<div class="empty">No activity yet.</div>';
+  evs.forEach(e=>{
+    const d=document.createElement("div");d.className="ev"+(e.actor==="human"?" human":"");
+    d.innerHTML='<span class="m">'+(MARK[e.kind]||"?")+'</span><span class="d">'+esc(e.detail)+
+      '</span><span class="ts">'+ago(e.ts)+'</span>';
+    tr.appendChild(d);
+  });
+}
+
+function decideCard(a){
+  const el=document.createElement("div");el.className="card";
+  const lead=a.lead_id;
+  el.innerHTML=
+    '<div class="top"><div><div class="lead-name">Proposed: '+esc(a.type)+'</div>'+
+    '<div class="meta">'+(a.channel?("via "+esc(a.channel)):"")+(a.angle?(" &middot; "+esc(a.angle)):"")+'</div></div>'+
+    '<span class="tag warn">APPROVAL REQUIRED</span></div>'+
+    '<div class="msg">'+esc(a.message)+'</div>'+
+    '<div class="kv"><b>Expected</b><span>'+esc(a.expected_effect)+'</span></div>'+
+    '<div class="why"><b>Why channel:</b> '+esc(a.decision_trace&&a.decision_trace.channel||"")+'</div>'+
+    '<div class="why"><b>Why angle:</b> '+esc(a.decision_trace&&a.decision_trace.angle||"")+'</div>'+
+    '<div class="why"><b>Why type:</b> '+esc(a.decision_trace&&a.decision_trace.type||"")+'</div>'+
+    '<div class="actions">'+
+      '<button class="btn green" data-act="approve">Approve</button>'+
+      '<button class="btn red" data-act="reject">Reject + why</button>'+
+      '<button class="btn" data-act="edit">Edit</button>'+
+    '</div>';
+  el.querySelector('[data-act="approve"]').onclick=async()=>{
+    await api("/api/actions/"+a.id+"/approve","POST",{});flash("Approved & simulated-sent",true);refresh();};
+  el.querySelector('[data-act="reject"]').onclick=async()=>{
+    const r=prompt("Why reject? (drives what the agent learns)","too pushy and price-sensitive - move to phone and lead with value");
+    if(r===null)return;
+    const out=await api("/api/actions/"+a.id+"/reject","POST",{rationale:r});
+    flash("Rejected. Learned "+(out.learned?out.learned.length:0)+" directive(s)",true);refresh();};
+  el.querySelector('[data-act="edit"]').onclick=async()=>{
+    const ch=prompt("Channel (email/phone/sms)? leave blank to keep","").trim()||null;
+    const an=prompt("Angle (cost/warranty/reliability/value/urgency)? leave blank to keep","").trim()||null;
+    if(!ch&&!an){flash("No edit given",false);return;}
+    const body={};if(ch)body.channel=ch;if(an)body.angle=an;
+    const out=await api("/api/actions/"+a.id+"/edit","POST",body);
+    flash("Edited. "+(out.learned?out.learned.length:0)+" directive(s) recorded",true);refresh();};
+  return el;
+}
+
+function renderPlaybook(pb){
+  const box=$("#playbook");let html="";
+  const segs=new Set([...Object.keys(pb.channel_stats||{}),...Object.keys(pb.angle_stats||{})]);
+  if(!segs.size){html+='<div class="empty">No evidence yet - the agent is using defaults (email / cost).</div>';}
+  segs.forEach(seg=>{
+    html+='<div class="kv"><b>'+esc(seg)+' &middot; channel</b><span>'+fmtCell((pb.channel_stats||{})[seg])+'</span></div>';
+    html+='<div class="kv"><b>'+esc(seg)+' &middot; angle</b><span>'+fmtCell((pb.angle_stats||{})[seg])+'</span></div>';
+  });
+  (pb.directives||[]).slice().reverse().forEach(d=>{
+    html+='<div class="dir"><b>'+esc(d.field)+'='+esc(JSON.stringify(d.value))+'</b> &mdash; '+esc(d.rationale||d.source)+'</div>';
+  });
+  box.innerHTML=html;
+}
+function fmtCell(cell){if(!cell)return "—";
+  return Object.entries(cell).map(([k,v])=>k+" "+v.success+"/"+v.failure).join("  ");}
+
+$("#proposeBtn").onclick=async()=>{
+  const body={
+    name:$("#fName").value.trim()||"Customer",
+    material:$("#fMat").value,terrain:$("#fTer").value,budget_band:$("#fBud").value,
+    linear_feet:parseFloat($("#fFt").value)||120,
+    has_gate:$("#fGate").checked,photos:$("#fPhoto").checked,source:"dashboard"
+  };
+  try{
+    const lead=await api("/api/leads","POST",body);
+    const na=await api("/api/leads/"+lead.id+"/next-action","POST",{});
+    flash(na.decision.requires_approval?"Proposed - your call":"Auto-executed (autopilot)",true);
+  }catch(e){flash(e.message,false);return;}
+  refresh();
+};
+$("#pauseBtn").onclick=async()=>{
+  const st=await api("/api/status");
+  await api(st.paused?"/api/resume":"/api/pause","POST",{});refresh();
+};
+$("#resetBtn").onclick=async()=>{
+  if(!confirm("Reset all leads, actions, and learned playbook?"))return;
+  await api("/api/reset","POST",{});flash("Reset",true);refresh();
+};
+refresh();
+setInterval(refresh,4000);
+</script>
+</body>
+</html>
